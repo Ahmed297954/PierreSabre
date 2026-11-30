@@ -4,6 +4,8 @@ public class Humain {
 	private String nom;
 	private String boissonFavorite;
 	private int argent;
+	protected Humain [] memoire = new Humain[3];
+	protected int nbConnaissance = 0;
 
 	public Humain(String nom, String boissonFavorite, int argent) {
 		this.nom = nom;
@@ -51,7 +53,40 @@ public class Humain {
 	
 	
 	
+	private void memoriser (Humain humain) {
+		if(nbConnaissance < memoire.length) {
+			memoire[nbConnaissance] = humain;
+			nbConnaissance++;
+		}else {
+			for(int i =0; i< nbConnaissance-1; ++i){
+				memoire[i]=memoire[i+1];
+			}
+			memoire[nbConnaissance-1]= humain;
+		}
+	}
 	
+    private void repondre (Humain humain) {
+		direBonjour();
+		memoriser(humain);
+	}
 	
-
+    public void faireConnaissance (Humain autrehumain) {
+		 direBonjour();
+		 autrehumain.repondre(this);
+		 memoriser(autrehumain);
+	}
+    
+    public void listerConnaissance () {
+    	String texte = "Je connais beaucoup de monde dont :";
+    	if(nbConnaissance >0) {
+		  for(int i=0 ; i<nbConnaissance ; ++i) {
+			texte += memoire[i].getNom();
+			if(i < nbConnaissance-1) {
+				texte += ", ";
+			}
+		  }
+    	}
+    	parler(texte);
+	}
+  
 }
