@@ -61,7 +61,7 @@ public class Humain {
 			for(int i =0; i< nbConnaissance-1; ++i){
 				memoire[i]=memoire[i+1];
 			}
-			memoire[nbConnaissance-1]= humain;
+			memoire[memoire.length-1]= humain;
 		}
 	}
 	
