@@ -1,6 +1,7 @@
 package histoire;
 
 import personnages.Commercant;
+import personnages.GrandMere;
 import personnages.Ronin;
 import personnages.Samourai;
 import personnages.Traitre;
@@ -35,6 +36,14 @@ public class HistoireTP5 {
 		masako.faireLeGentil();
 		masako.faireConnaissance(roro);
 		
+		GrandMere grandMere = new GrandMere("Grand-Mère", 10);
+		grandMere.faireConnaissance(akimoto);
+		grandMere.faireConnaissance(yaku);
+		grandMere.faireConnaissance(masako);
+		grandMere.faireConnaissance(kumi);
+		grandMere.faireConnaissance(marco);
+		grandMere.faireConnaissance(chonin);
+		grandMere.ragoter();
 		
 	}
 }

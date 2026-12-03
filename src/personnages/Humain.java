@@ -4,7 +4,7 @@ public class Humain {
 	private String nom;
 	private String boissonFavorite;
 	private int argent;
-	protected Humain [] memoire = new Humain[3];
+	protected Humain [] memoire = new Humain[30];
 	protected int nbConnaissance = 0;
 
 	public Humain(String nom, String boissonFavorite, int argent) {
@@ -53,7 +53,7 @@ public class Humain {
 	
 	
 	
-	private void memoriser (Humain humain) {
+	protected void memoriser (Humain humain) {
 		if(nbConnaissance < memoire.length) {
 			memoire[nbConnaissance] = humain;
 			nbConnaissance++;
